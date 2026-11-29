@@ -4,6 +4,9 @@ ip a
 home ctrl+K - переместить курсор в нчало строки, вырезать всё справа от курсора в буфер
 ctrl+Y - вставить
 
+/etc/passwd - тут лежит список юзеров
+cut -d: -f1 /etc/passwd - получить список имён из этого файла
+
 chmod 700
 Первая цифра (7): Права для Владельца файла/папки.
 Вторая цифра (0): Права для Группы, в которую входит владелец.
@@ -16,6 +19,10 @@ chmod 700
 
 sudo chmod -x /etc/update-motd.d/50-motd-news
 Забрать у файла права на исполнение. И наоборот: +x - вернуть.
+
+sudo chown new_user:new_group file - передать права на файл. можно без указания группы
+
+sudo chown new_user:new_group /path/to/folder - передать права на папку рекурсивно
 
 mkdir -p
 Этот флаг поможет создать папки в указанном пути, если их нет. или заигнорить ошибку, если в команде будет указана папка, которая уже есть.
@@ -245,3 +252,7 @@ docker build -t roadmap-app:test . - сбилдить. -t с меткой (:test
 trivy
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image roadmap-app:latest > /mnt/win-data/share/trivy.txt 2>&1
 Выполнить проверку образа
+
+Windows
+Set-Location c:\path\to\location - перейти в папку
+Set-Content -Path .\script.cmd -Value "@echo off", "echo Hello, world!", "pause" - создать, если отсутствует, многострочный файл (значения в кавычках через запятую) 
