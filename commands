@@ -171,6 +171,9 @@ ps> ssh-keygen -R <старый-ip> - удалить старые записи
 
 sudo ssh-keygen -l -f /etc/ssh/ssh_host_ed25519_key.pub - посомтреть на сервере отпечаток ключа, который ты видишь на клиенте
 
+ssh-keygen -t ed25519 -C "ansible@kubena" -f ~/.ssh/id_ed25519 -N "" - создать ключ с комментарием (-C), в файл (-f), с пустым паролем (-N)
+cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys - открыть файл, перелить его содержимое в указанный файл
+
 https://docs.docker.com/compose/ — как запускать (up/ps/logs/down)
 https://compose-spec.com/ — сам синтаксис yml (services/volumes/ports/healthcheck/depends_on)
 
