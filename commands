@@ -256,6 +256,9 @@ trivy
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image roadmap-app:latest > /mnt/win-data/share/trivy.txt 2>&1
 Выполнить проверку образа
 
+Ansible
+ansible kubena -i ansible/inventory.yaml -m ping - пингануть группу, взятую из файла
+
 Windows
 Set-Location c:\path\to\location - перейти в папку
 Set-Content -Path .\script.cmd -Value "@echo off", "echo Hello, world!", "pause" - создать, если отсутствует, многострочный файл (значения в кавычках через запятую) 
