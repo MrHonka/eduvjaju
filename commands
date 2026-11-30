@@ -257,7 +257,12 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image
 Выполнить проверку образа
 
 Ansible
-ansible kubena -i ansible/inventory.yaml -m ping - пингануть группу, взятую из файла
+ansible kubena -i ansible/inventory.yaml -m ping - пингануть группу, взятую из файла. Если в ansible.cfg есть inventory = inventory.yaml (путь до файла относительно себя), то можно не указывать -i.
+ansible kubena-server -m ping -vvv 2>&1 | grep -i "SSH: EXEC" - пинг с вербосом. посмотреть, какие параметры ансибл передаёт в хост.
+
+ansible-playbook ansible/site.yml --syntax-check - проверить синтаксис плейбука.
+
+ansible-playbook -i ansible/inventory.yaml ansible/site.yml - запустить плейбук
 
 Windows
 Set-Location c:\path\to\location - перейти в папку
