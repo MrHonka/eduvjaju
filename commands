@@ -264,7 +264,7 @@ ansible kubena-server -m ping -vvv 2>&1 | grep -i "SSH: EXEC" - пинг с ве
 
 ansible-playbook ansible/site.yml --syntax-check - проверить синтаксис плейбука.
 
-ansible-playbook -i ansible/inventory.yaml ansible/site.yml -K -C - запустить плейбук. -K запросить пароль, -С dry run.
+ansible-playbook -i ansible/inventory.yml ansible/site.yml -K -C - запустить плейбук. -K запросить пароль, -С dry run.
 
 Windows
 Set-Location c:\path\to\location - перейти в папку
