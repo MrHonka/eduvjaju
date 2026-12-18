@@ -263,6 +263,7 @@ ansible kubena -i ansible/inventory.yml -m ping - пингануть групп�
 ansible kubena-server -m ping -vvv 2>&1 | grep -i "SSH: EXEC" - пинг с вербосом. посмотреть, какие параметры ансибл передаёт в хост.
 
 ansible-playbook ansible/site.yml --syntax-check - проверить синтаксис плейбука.
+ansible-playbook site.yml --list-tasks - получить список тасков с тегамии ролями
 
 ansible-playbook -i ansible/inventory.yml ansible/site.yml -K -C - запустить плейбук. -K запросить пароль, -С dry run.
 
